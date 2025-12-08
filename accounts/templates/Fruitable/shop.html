@@ -1,0 +1,66 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Vegefoods - Free Bootstrap 4 Template by Colorlib</title>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, shrink-to-fit=no"
+    />
+
+    {% include "Fruitable/header.html"%}
+  </head>
+
+  <body>
+    <!-- Spinner Start -->
+    <div
+      id="spinner"
+      class="show w-100 vh-100 bg-white position-fixed translate-middle top-50 start-50 d-flex align-items-center justify-content-center"
+    >
+      <div class="spinner-grow text-primary" role="status"></div>
+    </div>
+    <!-- Spinner End -->
+
+    <!-- Navbar start -->
+    {% include "Fruitable/Navbarstart.html"%}
+    <!-- Navbar End -->
+
+    <!-- Modal Search Start -->
+    {% include "Fruitable/ModalSearchStart.html"%}
+    <!-- Modal Search End -->
+
+    <!-- Single Page Header start -->
+    <div class="container-fluid page-header py-5">
+      <h1 class="text-center text-white display-6">Shop</h1>
+      <ol class="breadcrumb justify-content-center mb-0">
+        <li class="breadcrumb-item"><a href="#">Home</a></li>
+        <li class="breadcrumb-item"><a href="#">Pages</a></li>
+        <li class="breadcrumb-item active text-white">Shop</li>
+      </ol>
+    </div>
+    <!-- Single Page Header End -->
+
+    <!-- Fruits Shop Start-->
+    {% include "Fruitable/FruitsShopStart.html"%}
+    <!-- Fruits Shop End-->
+
+    <!-- Footer Start -->
+    {% include "Fruitable/Footer.html" %}
+    <!-- Footer End -->
+
+    <!-- Copyright Start -->
+    {% include "Fruitable/Copyright.html" %}
+    <!-- Copyright End -->
+    <!-- loader -->
+    <a
+      href="#"
+      class="btn btn-primary border-3 border-primary rounded-circle back-to-top"
+      ><i class="fa fa-arrow-up"></i
+    ></a>
+
+    <!-- JavaScript Libraries -->
+    {% include "Fruitable/JavaScript.html" %}
+  </body>
+</html>
+-
