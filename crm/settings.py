@@ -58,6 +58,7 @@ CKEDITOR_CONFIGS = {
     },
 }
 
+
 JAZZMIN_SETTINGS = {
     "site_title": "My Project Admin",
     "site_header": "My Admin Dashboard",
@@ -72,6 +73,7 @@ JAZZMIN_SETTINGS = {
         "Accounts.Category": "fas fa-tags",
         "Accounts.Customer": "fas fa-users",
         "Accounts.Products": "fas fa-boxes",
+        "Accounts.Product":  "fas fa-boxes",
     }
 }
 STATICFILES_DIRS =[

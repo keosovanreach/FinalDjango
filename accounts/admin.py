@@ -16,6 +16,10 @@ admin.site.register(Image)
 admin.site.register(Product)
 admin.site.register(ProductDetail)
 admin.site.register(ProductDetailImage)
+# admin.site.register(Bestsaler)
+# admin.site.register(BestsalerDetail)
+# admin.site.register(BestsalerDetailImage)
+
 class ProductAdmin(admin.ModelAdmin):
     def image_preview(self, obj):
         if obj.productImage:
@@ -31,3 +35,9 @@ class ProductAdmin(admin.ModelAdmin):
     list_per_page = 5
     readonly_fields = ["image_preview"]
 admin.site.register(Products,ProductAdmin)
+
+
+
+
+
+

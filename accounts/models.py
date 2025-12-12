@@ -13,7 +13,7 @@ class Category(models.Model):
     CategoryName = models.CharField(max_length=100)
     categoryImage = models.ImageField(upload_to='images/Categories/',null=True,blank=True)
     def __str__(self):
-        return self.CategoryName
+        return f'{self.id}-{self.CategoryName}'
 
 class Products(models.Model):
     productName = models.CharField(max_length=200, null=True)
@@ -23,7 +23,7 @@ class Products(models.Model):
     productImage = models.ImageField(upload_to='ProductImage',null=True,blank=True)
     productDate = models.DateTimeField(auto_now_add=True, null=True)
     def __str__(self):
-        return self.productName
+        return f'{self.id}-{self.productName}'
     
 class ImageType(models.Model): 
     ImageTypeName = models.CharField(max_length=200, null=True) 
@@ -52,7 +52,7 @@ class Product(models.Model):
     productImage = models.ImageField(upload_to='images/Products/',null=True,blank=True)
     productDate = models.DateTimeField(auto_now_add=True, null=True)
     def __str__(self):         
-        return self.productName
+        return f'{self.id}-{self.productName}-{self.categoryID.CategoryName}'
     
 class ProductDetail(models.Model):
     productDetailName = models.CharField(max_length=200, null=True)
@@ -62,12 +62,46 @@ class ProductDetail(models.Model):
     Reviews = RichTextUploadingField(null=True)
     productDetailDate = models.DateTimeField (auto_now_add=True, null=True)
     def __str__(self):         
-        return self.productDetailName
-    
+        return f'{self.id}-{self.productDetailName}-{self.productID.productName}'
 class ProductDetailImage(models.Model):
     productDetailImageName = models.CharField(max_length=200, null=True)
     productID = models.ForeignKey(Product, on_delete=models.CASCADE, null=True)
     productDetailImage = models.ImageField(upload_to='images/productDetail/',null=True,blank=True)
     imageDate = models.DateTimeField(auto_now_add=True, null=True)
     def __str__(self):         
-        return self.productDetailImageName    
+        return f'{self.id}-{self.productDetailImageName}-{self.productID.productName}'  
+    
+
+class Bestsaler(models.Model):
+    productName = models.CharField(max_length=200, null=True)
+    categoryID = models.ForeignKey(Category, on_delete=models.CASCADE, null=True)
+    price = models.CharField(max_length=200, null=True)
+    productDescript = RichTextUploadingField(null=True)
+    weight = models.CharField(max_length=200, null=True)
+    availability = models.CharField(max_length=200, null=True)
+    shipping = models.CharField(max_length=200, null=True)
+    productImage = models.ImageField(upload_to='images/Products/', null=True, blank=True)
+    productDate = models.DateTimeField(auto_now_add=True, null=True)
+
+    # ⭐ Simple rating field (0–5)
+    rating = models.PositiveIntegerField(default=0)
+
+    def __str__(self):
+        return f'{self.id}-{self.productName}-{self.categoryID.CategoryName}'
+    
+class BestsalerDetail(models.Model):
+    productDetailName = models.CharField(max_length=200, null=True)
+    productID = models.ForeignKey(Bestsaler, on_delete=models.CASCADE, null=True)
+    Description =  RichTextUploadingField(null=True)
+    Information = RichTextUploadingField(null=True)
+    Reviews = RichTextUploadingField(null=True)
+    productDetailDate = models.DateTimeField (auto_now_add=True, null=True)
+    def __str__(self):         
+        return f'{self.id}-{self.productDetailName}-{self.productID.productName}'
+class BestsalerDetailImage(models.Model):
+    productDetailImageName = models.CharField(max_length=200, null=True)
+    productID = models.ForeignKey(Bestsaler, on_delete=models.CASCADE, null=True)
+    productDetailImage = models.ImageField(upload_to='images/productDetail/',null=True,blank=True)
+    imageDate = models.DateTimeField(auto_now_add=True, null=True)
+    def __str__(self):         
+        return f'{self.id}-{self.productDetailImageName}-{self.productID.productName}'  
