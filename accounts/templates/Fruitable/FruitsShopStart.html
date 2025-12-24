@@ -45,12 +45,13 @@
                                 {% for product in ObjDTproduct %}
                                 <div class="col-md-6 col-lg-4 col-xl-3">
                                     <div class="rounded position-relative fruite-item">
-
+                                        <a href="{% url 'shop-detail' pk=product.id %}">
                                         <div class="fruite-img {{ product.categoryID.CategoryName|slugify }}">
                                             <img src="{% static product.productImage %}" 
                                                  class="img-fluid w-100 rounded-top" 
                                                  alt="{{ product.productName }}">
                                         </div>
+                                    </a>
 
                                         <div class="text-white bg-secondary px-3 py-1 rounded position-absolute"
                                              style="top: 10px; left: 10px;">
@@ -58,18 +59,18 @@
                                         </div>
 
                                         <div class="p-4 border border-secondary border-top-0 rounded-bottom">
-                                            <h4><a href="{% url 'shop-detail' pk=product.id %}">{{ product.productName }}</a></h4>
+                                            <h4>{{ product.productName }}</h4>
+                                            <a href="{% url 'shop-detail' pk=product.id %}">
                                             <p>{{ product.productDescript|safe }}</p>
-
+                                            </a>
                                             <div class="d-flex justify-content-between flex-lg-wrap">
-                                                <p class="text-dark fs-5 fw-bold mb-0">{{ product.price }}/kg</p>
-                                                <a href="{% url 'cart' %}" 
+                                                <p class="text-dark fs-5 fw-bold mb-0">{{ product.price }}$/kg</p>
+                                                <a href="{% url 'add_to_cart' product.id %}"  
                                                    class="btn border border-secondary rounded-pill px-3 text-primary">
                                                    <i class="fa fa-shopping-bag me-2 text-primary"></i> Add to cart
                                                 </a>
                                             </div>
                                         </div>
-
                                     </div>
                                 </div>
                                 {% endfor %}
@@ -100,12 +101,14 @@
                                     </div>
 
                                     <div class="p-4 border border-secondary border-top-0 rounded-bottom">
-                                        <h4><a href="{% url 'shop-detail' pk=product.id %}">{{ product.productName }}</a></h4>
+                                        <h4>{{ product.productName }}</h4>
+                                        <a href="{% url 'shop-detail' pk=product.id %}">
                                         <p>{{ product.productDescript|safe }}</p>
+                                        </a>
 
                                         <div class="d-flex justify-content-between flex-lg-wrap">
                                             <p class="text-dark fs-5 fw-bold mb-0">{{ product.price }}/kg</p>
-                                            <a href="{% url 'cart' %}" 
+                                            <a href="{% url 'add_to_cart' product.id %}" 
                                                class="btn border border-secondary rounded-pill px-3 text-primary">
                                                <i class="fa fa-shopping-bag me-2 text-primary"></i> Add to cart
                                             </a>

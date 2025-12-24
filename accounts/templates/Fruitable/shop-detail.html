@@ -59,23 +59,19 @@
                             </div>
                             <div class="col-lg-6">
                                 <h4 class="fw-bold mb-3">{{ObjDTproductDetail.productName}}</h4>
-                                <p class="mb-3">{{ObjDTproductDetail.weight}}</p>
+                                <h4 class="mb-3">{{ObjDTproductDetail.weight}}</h4>
                                 <h5 class="fw-bold mb-3">{{ObjDTproductDetail.price}}$</h5>
-                                <p class="mb-4">{{ObjDTproductDetail.productDescript|safe}}</p>
+                                <p class="mb-4">{{ObjDTProductDetailInfo.Description|safe}}</p>
                                 <div class="input-group quantity mb-5" style="width: 100px;">
-                                    <div class="input-group-btn">
-                                        <button class="btn btn-sm btn-minus rounded-circle bg-light border" >
-                                            <i class="fa fa-minus"></i>
-                                        </button>
-                                    </div>
-                                    <input type="text" class="form-control form-control-sm text-center border-0" value="1">
-                                    <div class="input-group-btn">
-                                        <button class="btn btn-sm btn-plus rounded-circle bg-light border">
-                                            <i class="fa fa-plus"></i>
-                                        </button>
-                                    </div>
+                                    <input 
+                                        type="text" 
+                                        class="form-control form-control-sm text-center border-2 "
+                                        value="1"
+                                        style="background-color: #f5f5f5; border-radius: 6px; background-color: #75EB6B; color: white; font-weight: bold;"
+                                    >
                                 </div>
-                                <a href="{% url "cart"%}" class="btn border border-secondary rounded-pill px-4 py-2 mb-4 text-primary">
+                                
+                                <a href="{% url 'add_to_cart' ObjDTproductDetail.id %}" class="btn border border-secondary rounded-pill px-4 py-2 mb-4 text-primary">
                                     <i class="fa fa-shopping-bag me-2 text-primary"></i> Add to cart</a>
                             </div>
 
@@ -89,9 +85,9 @@
                                         <button class="nav-link border-white border-bottom-0" type="button" role="tab"
                                             id="nav-mission-tab" data-bs-toggle="tab" data-bs-target="#nav-mission"
                                             aria-controls="nav-mission" aria-selected="false">Reviews</button>
-                                        <button class="nav-link border-white border-bottom-0" type="button" role="tab"
+                                        {% comment %} <button class="nav-link border-white border-bottom-0" type="button" role="tab"
                                             id="nav-version-tab" data-bs-toggle="tab" data-bs-target="#nav-mission"
-                                            aria-controls="nav-mission" aria-selected="false">Information</button>
+                                            aria-controls="nav-mission" aria-selected="false">Information</button> {% endcomment %}
                                     </div>
                                 </nav>
                                 <div class="tab-content mb-5">
@@ -185,13 +181,10 @@
                                             </div>
                                         </div> {% endcomment %}
                                     </div>
-                                    <div class="tab-pane" id="nav-vision" role="tabpanel">
-                                        {% comment %} <p class="text-dark">Tempor erat elitr rebum at clita. Diam dolor diam ipsum et tempor sit. Aliqu diam
-                                            amet diam et eos labore. 3</p>
-                                        <p class="mb-0">Diam dolor diam ipsum et tempor sit. Aliqu diam amet diam et eos labore.
-                                            Clita erat ipsum et lorem et sit</p> {% endcomment %}
-                                            <p>{{ObjDTProductDetailInfo.Information|safe}}</p>
-                                    </div>
+                                    {% comment %} <div class="tab-pane" id="nav-version" role="tabpanel" aria-labelledby="nav-mission-tab">
+                                        <p>{{ObjDTProductDetailInfo.Information|safe}}</p>
+                                    
+                                    </div> {% endcomment %}
                                 </div>
                             </div>
                             {% comment %} <form action="#">
@@ -233,12 +226,12 @@
                     </div>
                     <div class="col-lg-4 col-xl-3">
                         <div class="row g-4 fruite">
-                            <div class="col-lg-12">
+                            {% comment %} <div class="col-lg-12">
                                 <div class="input-group w-100 mx-auto d-flex mb-4">
                                     <input type="search" class="form-control p-3" placeholder="keywords" aria-describedby="search-icon-1">
                                     <span id="search-icon-1" class="input-group-text p-3"><i class="fa fa-search"></i></span>
-                                </div>
-                                <div class="mb-4">
+                                </div> {% endcomment %}
+                                {% comment %} <div class="mb-4">
                                     <h4>Categories</h4>
                                     <ul class="list-unstyled fruite-categorie">
                                         <li>
@@ -272,23 +265,23 @@
                                             </div>
                                         </li>
                                     </ul>
-                                </div>
-                            </div>
+                                </div> {% endcomment %}
+                            {% comment %} </div> {% endcomment %}
                             <div class="col-lg-12">
                                 <h4 class="mb-4">Featured products</h4>
-                                <div class="d-flex align-items-center justify-content-start">
-                                    <div class="rounded" style="width: 100px; height: 100px;">
-                                        <img src="{% static 'img/featur-1.jpg' %}" class="img-fluid rounded" alt="Image">
-                                    </div>
-                                    <div>
-                                        <h6 class="mb-2">Big Banana</h6>
-                                        <div class="d-flex mb-2">
-                                            <h5 class="fw-bold me-2">2.99 $</h5>
-                                            <h5 class="text-danger text-decoration-line-through">4.11 $</h5>
+                                <div class="row g-3">
+                                    {% for img in ObjDTProductDetailImage %}
+                                    <div class="col-6 col-md-4 col-lg-3">
+                                        <div class="product-img-card">
+                                            <img src="{% static img.productDetailImage %}"
+                                                 class="img-fluid rounded"
+                                                 alt="Product Image">
                                         </div>
                                     </div>
+                                    {% endfor %}
                                 </div>
-                                <div class="d-flex align-items-center justify-content-start">
+                                
+                                {% comment %} <div class="d-flex align-items-center justify-content-start">
                                     <div class="rounded" style="width: 100px; height: 100px;">
                                         <img src="{% static 'img/featur-2.jpg' %}" class="img-fluid rounded" alt="">
                                     </div>
@@ -313,7 +306,7 @@
                                             <h5 class="text-danger text-decoration-line-through">4.11 $</h5>
                                         </div>
                                     </div>
-                                </div>
+                                </div> {% endcomment %}
                                 {% comment %} <div class="d-flex align-items-center justify-content-start">
                                     <div class="rounded me-4" style="width: 100px; height: 100px;">
                                         <img src="{% static 'img/vegetable-item-4.jpg' %}" class="img-fluid rounded" alt="">
@@ -372,7 +365,7 @@
                                     </div>
                                 </div> {% endcomment %}
                                 <div class="d-flex justify-content-center my-4">
-                                    <a href="{% url "cart"%}" class="btn border border-secondary px-4 py-3 rounded-pill text-primary w-100">Vew More</a>
+                                    <a href="{% url "shop"%}" class="btn border border-secondary px-4 py-3 rounded-pill text-primary w-100">Shop More</a>
                                 </div>
                             </div>
                             {% comment %} <div class="col-lg-12">

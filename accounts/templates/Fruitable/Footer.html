@@ -11,16 +11,16 @@
               </div>
               <div class="col-lg-6">
                   <div class="position-relative mx-auto">
-                      <input class="form-control border-0 w-100 py-3 px-4 rounded-pill" type="number" placeholder="Your Email">
-                      <button type="submit" class="btn btn-primary border-0 border-secondary py-3 px-4 position-absolute rounded-pill text-white" style="top: 0; right: 0;">Subscribe Now</button>
+                      {% comment %} <input class="form-control border-0 w-100 py-3 px-4 rounded-pill" type="number" placeholder="Your Email"> {% endcomment %}
+                     <a href="{% url 'contact' %}"> <button type="submit" class="btn btn-primary border-0 border-secondary py-3 px-4 position-absolute rounded-pill text-white" style="top: 0; right: 0;">Contact us</button></a>
                   </div>
               </div>
               <div class="col-lg-3">
                   <div class="d-flex justify-content-end pt-3">
-                      <a class="btn  btn-outline-secondary me-2 btn-md-square rounded-circle" href=""><i class="fab fa-twitter"></i></a>
-                      <a class="btn btn-outline-secondary me-2 btn-md-square rounded-circle" href=""><i class="fab fa-facebook-f"></i></a>
-                      <a class="btn btn-outline-secondary me-2 btn-md-square rounded-circle" href=""><i class="fab fa-youtube"></i></a>
-                      <a class="btn btn-outline-secondary btn-md-square rounded-circle" href=""><i class="fab fa-linkedin-in"></i></a>
+                      <a class="btn  btn-outline-secondary me-2 btn-md-square rounded-circle" href="https://t.me/Reachjoker"><i class="fab fa-telegram"></i></a>
+                      <a class="btn btn-outline-secondary me-2 btn-md-square rounded-circle" href="https://www.facebook.com/share/162vSRR5uy/?mibextid=wwXIfr"><i class="fab fa-facebook-f"></i></a>
+                      <a class="btn btn-outline-secondary me-2 btn-md-square rounded-circle" href="https://youtube.com/@keosovanreach9695?si=EVj_641Z-6q7fEVD"><i class="fab fa-youtube"></i></a>
+                      <a class="btn btn-outline-secondary btn-md-square rounded-circle" href="https://www.instagram.com/keosovanreach?igsh=MTg1MnIyZTQwdThnYQ==&utm_source=ig_contact_invite"><i class="fab fa-linkedin-in"></i></a>
                   </div>
               </div>
           </div>
@@ -37,31 +37,27 @@
           <div class="col-lg-3 col-md-6">
               <div class="d-flex flex-column text-start footer-item">
                   <h4 class="text-light mb-3">Shop Info</h4>
-                  <a class="btn-link" href="">About Us</a>
-                  <a class="btn-link" href="">Contact Us</a>
-                  <a class="btn-link" href="">Privacy Policy</a>
-                  <a class="btn-link" href="">Terms & Condition</a>
-                  <a class="btn-link" href="">Return Policy</a>
-                  <a class="btn-link" href="">FAQs & Help</a>
+                  <a class="btn-link" href="{% url 'index' %}">Home</a>
+                  <a class="btn-link" href="{% url 'shop' %}">Shop</a>
+                  <a class="btn-link" href="{% url 'checkout_view' %}">Checkout</a>
+                  <a class="btn-link" href="{% url "view_cart" %}">Cart</a>
+                  <a class="btn-link" href="{% url 'blog' %}">blog</a>
               </div>
           </div>
           <div class="col-lg-3 col-md-6">
               <div class="d-flex flex-column text-start footer-item">
                   <h4 class="text-light mb-3">Account</h4>
-                  <a class="btn-link" href="">My Account</a>
-                  <a class="btn-link" href="">Shop details</a>
-                  <a class="btn-link" href="">Shopping Cart</a>
-                  <a class="btn-link" href="">Wishlist</a>
-                  <a class="btn-link" href="">Order History</a>
-                  <a class="btn-link" href="">International Orders</a>
+                  <a class="btn-link" href="{% url 'testimonial' %}">My  Member</a>
+                  <a class="btn-link" href="{% url 'shop-detail' pk=8 %}">Shop details</a>
+                  <a class="btn-link" href="{% url 'blog-details' %}">blog-Detail</a>
               </div>
           </div>
           <div class="col-lg-3 col-md-6">
               <div class="footer-item">
                   <h4 class="text-light mb-3">Contact</h4>
                   <p>Address: 1429 Netus Rd, NY 48247</p>
-                  <p>Email: Example@gmail.com</p>
-                  <p>Phone: +0123 4567 8910</p>
+                  <p>Email: Fruitables168@gmail.com</p>
+                  <p>Phone: 077 263 481</p>
                   <p>Payment Accepted</p>
                   <img src="{% static 'img/payment.png' %}" class="img-fluid" alt="">
               </div>

@@ -1,0 +1,121 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Billing List</title>
+
+    <style>
+        body {
+            font-family: "Segoe UI", Tahoma, sans-serif;
+            background-color: #f4f6f9;
+            padding: 30px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #333;
+        }
+
+        table {
+            width: 100%;
+            max-width: 1200px;
+            margin: auto;
+            border-collapse: collapse;
+            background: #fff;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        thead {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+        }
+
+        th {
+            text-transform: uppercase;
+            font-size: 13px;
+            letter-spacing: 0.5px;
+        }
+
+        tr {
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+
+        td {
+            font-size: 14px;
+            color: #333;
+        }
+
+        .total {
+            font-weight: bold;
+            color: #2e7d32;
+        }
+
+        .qr img {
+            display: block;
+            margin: auto;
+            border: 1px solid #ddd;
+            padding: 5px;
+            border-radius: 6px;
+            background: #fff;
+        }
+
+        @media (max-width: 768px) {
+            table {
+                font-size: 13px;
+            }
+            img {
+                width: 100px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<h2>Billing List</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Phone</th>
+            <th>Email</th>
+            <th>Address</th>
+            <th>Total</th>
+            <th>Receipt</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for bill in billings %}
+        <tr>
+            <td>{{ bill.first_name }} {{ bill.last_name }}</td>
+            <td>{{ bill.phone }}</td>
+            <td>{{ bill.email }}</td>
+            <td>{{ bill.address }}</td>
+            <td class="total">${{ bill.total }}</td>
+            <td class="qr">
+                <img src="{% static bill.qr_code_image %}" width="120" alt="QR Code">
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+</body>
+</html>

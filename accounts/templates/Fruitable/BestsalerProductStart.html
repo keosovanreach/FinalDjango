@@ -20,13 +20,11 @@
 
             <div class="col-6">
 
-              <h5><a href="{% url 'shop-detail' pk=ObjDTproduct.id %}">{{ObjDTproduct.productName}}</a></h5>
-
-         
+              <h5><a href="{% url 'shop-detail' pk=ObjDTproduct.id %}">{{ObjDTproduct.productName}}</a></h5>        
 
               <h4 class="mb-3"> {{ObjDTproduct.price}}$</h4>
 
-              <a href="{% url 'cart' %}" class="btn border border-secondary rounded-pill px-3 text-primary">
+              <a href="{% url 'add_to_cart' ObjDTproduct.id %}" class="btn border border-secondary rounded-pill px-3 text-primary">
                 <i class="fa fa-shopping-bag me-2 text-primary"></i> Add to cart
               </a>
 

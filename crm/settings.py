@@ -57,6 +57,9 @@ CKEDITOR_CONFIGS = {
         )
     },
 }
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'media'
+
 
 
 JAZZMIN_SETTINGS = {
@@ -74,6 +77,12 @@ JAZZMIN_SETTINGS = {
         "Accounts.Customer": "fas fa-users",
         "Accounts.Products": "fas fa-boxes",
         "Accounts.Product":  "fas fa-boxes",
+        "Accounts.Testimonial": "fas fa-comment-dots",
+        "Accounts.BillingDetail" : "fas fa-file-invoice",
+        "Accounts.ProductDetail": "fas fa-info-circle",
+        "Accounts.ProductDetailImage": "fas fa-image",
+        "Accounts.image": "fas fa-image",
+        "Accounts.ImageType": "fas fa-image",
     }
 }
 STATICFILES_DIRS =[
